@@ -1,0 +1,13 @@
+.flower {
+  position: fixed;
+  font-size: 3.5rem;
+  opacity: 0.25;
+  pointer-events: none;
+  filter: drop-shadow(0 0 8px rgba(217, 120, 232, 0.3));
+}
+
+@media (max-width: 768px) {
+  .flower {
+    font-size: 2.5rem;
+  }
+}

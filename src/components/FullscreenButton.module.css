@@ -1,0 +1,28 @@
+.fullscreenBtn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 1000;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  transition: border-color 0.3s ease;
+}
+
+.fullscreenBtn:hover {
+  border-color: rgba(244, 114, 182, 0.5);
+  box-shadow: 0 8px 32px rgba(244, 114, 182, 0.2);
+}
+
+.fullscreenBtn svg {
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.3));
+}

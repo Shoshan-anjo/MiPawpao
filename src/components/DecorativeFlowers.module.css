@@ -1,0 +1,30 @@
+.decorativeFlowersContainer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  z-index: 1;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+}
+
+.flowerWrapper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  height: 150px;
+}
+
+@media (max-width: 768px) {
+  .decorativeFlowersContainer {
+    height: 120px;
+  }
+
+  .flowerWrapper {
+    height: 120px;
+  }
+}
