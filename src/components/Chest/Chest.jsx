@@ -63,7 +63,7 @@ export const Chest = () => {
     if (phase === 'unlocked') {
       const timer = setTimeout(() => {
         setPhase('entering');
-      }, 2500); // Slower delay to appreciate the lid opening
+      }, 800); // Faster delay to keep momentum
       return () => clearTimeout(timer);
     }
   }, [phase, setPhase]);
@@ -119,7 +119,7 @@ export const Chest = () => {
           rotateX: 0
         }}
         transition={{ 
-          duration: 3.5, // Much slower and fluid
+          duration: 1.5, // Much faster and energetic
           ease: "easeInOut", // Smoother trajectory
         }}
       >
@@ -191,7 +191,7 @@ export const Chest = () => {
                   z: 0,
                   opacity: 1 
                 }}
-                transition={{ duration: 2, ease: 'easeInOut' }}
+                transition={{ duration: 0.6, ease: 'backOut' }}
                 style={{ transformStyle: 'preserve-3d' }}
               >
                 <div className={styles.ribbonVertical} />

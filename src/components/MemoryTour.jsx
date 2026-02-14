@@ -12,73 +12,73 @@ const memories = [
   },
   {
     type: 'image',
-    src: '/src/assets/media/nosotrosfelicescomonovios.jpeg',
+    src: '/media/nosotrosfelicescomonovios.jpeg',
     date: 'Nuestra Felicidad',
     text: 'Lo más lindo que me ha pasado eres tú.'
   },
   {
     type: 'image',
-    src: '/src/assets/media/fotitodenosotrosfelicesellasentadaencimamio.jpeg',
+    src: '/media/fotitodenosotrosfelicesellasentadaencimamio.jpeg',
     date: 'Momentos Juntos',
     text: 'Amo estar así contigo.'
   },
   {
     type: 'image',
-    src: '/src/assets/media/ellaconfriosacandosefotoalespejo.jpeg',
+    src: '/media/ellaconfriosacandosefotoalespejo.jpeg',
     date: 'Tu Estilo',
     text: 'Incluso con frío te ves hermosa.'
   },
   {
     type: 'image',
-    src: '/src/assets/media/ellasacandolalenguita.jpeg',
+    src: '/media/ellasacandolalenguita.jpeg',
     date: 'Tu Lado Divertido',
     text: 'Esa lengüita que me encanta.'
   },
   {
     type: 'image',
-    src: '/src/assets/media/ellasaliendoasubrigadademedicina.jpeg',
+    src: '/media/ellasaliendoasubrigadademedicina.jpeg',
     date: 'Tu Vocación',
     text: 'Orgulloso de verte cumplir tus sueños.'
   },
   {
     type: 'image',
-    src: '/src/assets/media/ellaenelhospital.jpeg',
+    src: '/media/ellaenelhospital.jpeg',
     date: 'Nuestra Doctora',
     text: 'La doctora más bella del mundo.'
   },
   {
     type: 'video',
-    src: '/src/assets/media/ellausandoequipoquesunchaeldedoparamedirnoseque.mp4',
+    src: '/media/ellausandoequipoquesunchaeldedoparamedirnoseque.mp4',
     date: 'Aprendiendo Juntos',
     text: 'Siempre me sorprendes con lo que haces.'
   },
   {
     type: 'image',
-    src: '/src/assets/media/ellaysugrupitodeamigas.jpeg',
+    src: '/media/ellaysugrupitodeamigas.jpeg',
     date: 'Tus Amistades',
     text: 'Compartiendo momentos con quienes quieres.'
   },
   {
     type: 'image',
-    src: '/src/assets/media/ellaysujitoconbarbijo.jpeg',
+    src: '/media/ellaysujitoconbarbijo.jpeg',
     date: 'Protegiéndote',
     text: 'Incluso con barbijo, tus ojos lo dicen todo.'
   },
   {
     type: 'image',
-    src: '/src/assets/media/miicondeparejasdeduoenmobilelegends.jpeg',
+    src: '/media/miicondeparejasdeduoenmobilelegends.jpeg',
     date: 'Nuestras Partidas',
     text: 'Mi dúo favorito en la vida y en el juego.'
   },
   {
     type: 'image',
-    src: '/src/assets/media/suicondeparejasdeduoenmobilelegends.jpeg',
+    src: '/media/suicondeparejasdeduoenmobilelegends.jpeg',
     date: 'Equipo Perfecto',
     text: 'No hay mejores aliados que nosotros.'
   },
   {
     type: 'video',
-    src: '/src/assets/media/youngatofelizdehaberseenamoradodeti.mp4',
+    src: '/media/youngatofelizdehaberseenamoradodeti.mp4',
     date: 'Para Siempre',
     text: 'Soy el gato más feliz por haberme enamorado de ti. ❤️'
   }
@@ -93,31 +93,31 @@ const babyMemories = [
   },
   {
     type: 'image',
-    src: '/src/assets/media/radiografiadenuestrobebe.jpeg',
+    src: '/media/radiografiadenuestrobebe.jpeg',
     date: 'La Primera Vez que te Vimos',
     text: 'Ese momento cambió nuestras vidas para siempre.'
   },
   {
     type: 'image',
-    src: '/src/assets/media/mibebeenlapanza.jpeg',
+    src: '/media/mibebeenlapanza.jpeg',
     date: 'Llevándote conmigo',
     text: 'La conexión más pura que existe.'
   },
   {
     type: 'image',
-    src: '/src/assets/media/nuestrobebecomoloextraño.jpeg',
+    src: '/media/nuestrobebecomoloextraño.jpeg',
     date: 'Siempre con Nosotros',
     text: 'Nuestro angelito que siempre cuidaremos.'
   },
   {
     type: 'video',
-    src: '/src/assets/media/teamodondeseaqueestes.mp4',
+    src: '/media/teamodondeseaqueestes.mp4',
     date: 'Amor Sin Fronteras',
     text: 'Te amo donde sea que estés, siempre estarás en mi corazón.'
   },
   {
     type: 'video',
-    src: '/src/assets/media/yollorandoconcadadetallequedesarrolleenesteproyecto.mp4',
+    src: '/media/yollorandoconcadadetallequedesarrolleenesteproyecto.mp4',
     date: 'Con Amor Infinito',
     text: 'Cada detalle de esto lo hice pensando en nosotros y en nuestro angelito. ❤️😢'
   },
@@ -168,7 +168,7 @@ export const MemoryTour = () => {
     if (!audioRef.current) return;
     
     const currentSrc = currentMemories[currentIndex].src;
-    const isCatVideo = currentSrc === '/src/assets/media/youngatofelizdehaberseenamoradodeti.mp4';
+    const isCatVideo = currentSrc === '/media/youngatofelizdehaberseenamoradodeti.mp4';
     
     if (isCatVideo) {
       audioRef.current.pause();
@@ -351,7 +351,7 @@ export const MemoryTour = () => {
           >
             <div className={styles.passwordCard}>
               <div className={styles.gateImageContainer}>
-                <img src="/src/assets/media/dinoraw.jpeg" alt="Dinoraw" className={styles.gateImage} />
+                <img src="/media/dinoraw.jpeg" alt="Dinoraw" className={styles.gateImage} />
               </div>
               <h2>¿Cómo se llama él?</h2>
               <p>Solo quienes conocen el secreto pueden entrar:</p>
@@ -425,7 +425,7 @@ export const MemoryTour = () => {
                     className={styles.mediaContent} 
                     autoPlay 
                     loop 
-                    muted={currentMemories[currentIndex].src !== '/src/assets/media/youngatofelizdehaberseenamoradodeti.mp4'} 
+                    muted={currentMemories[currentIndex].src !== '/media/youngatofelizdehaberseenamoradodeti.mp4'} 
                     playsInline 
                   />
                 )}
