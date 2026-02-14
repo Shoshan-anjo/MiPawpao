@@ -1,11 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { lockAnimations } from '../animations/lockAnimations';
-import { COLORS } from '../styles/colors';
+import { useNavigate } from 'react-router-dom';
 import styles from './HomePage.module.css';
 import GifBackground from './GifBackground';
 
 export const HomePage = () => {
+  const navigate = useNavigate();
+
   return (
     <div className={styles.wrapper}>
       <GifBackground />
@@ -38,9 +39,9 @@ export const HomePage = () => {
             className={styles.btnPrimary}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            onClick={() => alert('¡Te amo! 💜')}
+            onClick={() => navigate('/tour')}
           >
-            💌 Leer más
+            ✨ Ver nuestra historia
           </motion.button>
           
           <motion.button

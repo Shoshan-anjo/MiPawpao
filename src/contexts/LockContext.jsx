@@ -3,7 +3,7 @@ import { createContext, useState, useCallback } from 'react';
 export const LockContext = createContext();
 
 export const LockProvider = ({ children, unlockDate = '05082023' }) => {
-  const [phase, setPhase] = useState('locked'); // locked | validating | error | unlocked
+  const [phase, setPhase] = useState('locked'); // locked | validating | error | unlocked | entering
   const [error, setError] = useState(null);
   const [attempts, setAttempts] = useState(0);
   const [day, setDay] = useState('');

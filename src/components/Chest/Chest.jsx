@@ -10,7 +10,7 @@ import { SuccessOverlay } from '../Lock/SuccessOverlay';
 import styles from './Chest.module.css';
 
 export const Chest = () => {
-  const { phase, validatePassword } = useLockValidation();
+  const { phase, validatePassword, setPhase } = useLockValidation();
   const [isHovered, setIsHovered] = useState(false);
 
   // Mouse Parallax Values
@@ -45,31 +45,59 @@ export const Chest = () => {
   };
 
   // Sparkles que nacen desde los bordes del Vault
-  const sparkles = phase === 'locked' ? [...Array(20)].map((_, i) => ({
+  const sparkles = (phase === 'locked' || phase === 'unlocked' || phase === 'entering') ? [...Array(20)].map((_, i) => ({
     id: `sparkle-${i}`,
     delay: i * 0.2,
     x: (Math.random() - 0.5) * 320, // Ancho del Vault
     y: (Math.random() - 0.5) * 320  // Alto del Vault
   })) : [];
 
-  const confettiItems = [...Array(8)].map((_, i) => ({
+  const confettiItems = [...Array(12)].map((_, i) => ({
     id: `confetti-${i}`,
     delay: 0.4 + i * 0.06,
-    emoji: ['💕', '✨', '💖', '🌹', '💗', '💝', '🎀', '💞'][i]
+    emoji: ['💕', '✨', '💖', '🌹', '💗', '💝', '🎀', '💞', '🌸', '💘', '💍', '🧸'][i % 8]
   }));
+
+  // Effect to handle the cinematic transition
+  useEffect(() => {
+    if (phase === 'unlocked') {
+      const timer = setTimeout(() => {
+        setPhase('entering');
+      }, 2500); // Slower delay to appreciate the lid opening
+      return () => clearTimeout(timer);
+    }
+  }, [phase, setPhase]);
 
   return (
     <div
       style={{
         minHeight: '100vh',
+        width: '100vw',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
         alignItems: 'center',
         position: 'relative',
         padding: '20px',
+        overflow: 'hidden',
+        background: phase === 'entering' ? '#000' : 'transparent',
+        transition: 'background 1.5s ease-in'
       }}
     >
+      {/* Cinematic Flash Overlay */}
+      <motion.div
+        style={{
+          position: 'fixed',
+          inset: 0,
+          background: 'white',
+          zIndex: 2000,
+          pointerEvents: 'none',
+        }}
+        initial={{ opacity: 0 }}
+        animate={phase === 'entering' ? { opacity: [0, 0, 1, 0] } : { opacity: 0 }}
+        transition={{ duration: 1, times: [0, 0.4, 0.8, 1] }} 
+      />
+
       <motion.div
         style={{
           position: 'relative',
@@ -77,9 +105,23 @@ export const Chest = () => {
           maxWidth: 400,
           perspective: '1200px',
         }}
-        variants={lockAnimations.containerVariants}
-        initial="hidden"
-        animate="visible"
+        animate={phase === 'entering' ? { 
+          scale: 60,
+          z: 1500,
+          opacity: [1, 1, 0],
+          y: 150,
+          rotateX: -10,
+        } : { 
+          scale: 1,
+          z: 0,
+          opacity: 1,
+          y: 0,
+          rotateX: 0
+        }}
+        transition={{ 
+          duration: 3.5, // Much slower and fluid
+          ease: "easeInOut", // Smoother trajectory
+        }}
       >
         {/* Vault Container */}
         <div 
@@ -100,8 +142,12 @@ export const Chest = () => {
               animate={{
                 rotateX: phase === 'locked' ? rotateX.get() : -30,
                 rotateY: phase === 'locked' ? rotateY.get() : 15,
-                y: phase === 'locked' ? [0, -10, 0] : 0, // Levitación
-                x: phase === 'error' ? [0, -5, 5, -5, 5, 0] : 0, // Shake en error
+                y: (phase === 'unlocked' || phase === 'entering') 
+                  ? [0, -40, 0] // Jump effect
+                  : phase === 'locked' 
+                  ? [0, -10, 0] // Floating
+                  : 0,
+                x: phase === 'error' ? [0, -5, 5, -5, 5, 0] : 0, 
                 scale: isHovered && phase === 'locked' ? 1.05 : 1,
               }}
               style={{
@@ -109,7 +155,9 @@ export const Chest = () => {
                 rotateY: phase === 'locked' ? rotateY : 15,
               }}
               transition={{ 
-                y: { duration: 3, repeat: Infinity, ease: 'easeInOut' },
+                y: (phase === 'unlocked' || phase === 'entering')
+                  ? { duration: 0.6, ease: "easeOut" }
+                  : { duration: 3, repeat: Infinity, ease: 'easeInOut' },
                 x: { duration: 0.4 },
                 scale: { duration: 0.3 }
               }}
@@ -132,7 +180,7 @@ export const Chest = () => {
               {/* Tapa de la caja animate-unlocked */}
               <motion.div
                 className={styles.boxLid}
-                animate={phase === 'unlocked' ? { 
+                animate={(phase === 'unlocked' || phase === 'entering') ? { 
                   rotateX: -110, 
                   y: -65,
                   z: 40,
@@ -143,23 +191,22 @@ export const Chest = () => {
                   z: 0,
                   opacity: 1 
                 }}
-                transition={{ duration: 0.8, ease: 'backOut' }}
+                transition={{ duration: 2, ease: 'easeInOut' }}
                 style={{ transformStyle: 'preserve-3d' }}
               >
                 <div className={styles.ribbonVertical} />
                 
-                {/* Bordes/Faldón de la tapa (Ahora sólidos rosa vía CSS) */}
                 <div className={styles.lidLipFront} />
                 <div className={styles.lidLipBack} />
                 <div className={styles.lidLipLeft} />
                 <div className={styles.lidLipRight} />
               </motion.div>
 
-              {/* Moño superior - Ahora hijo del contenedor principal para máxima visibilidad */}
+              {/* Moño superior */}
               <motion.div
                 className={styles.bowCenter}
                 animate={
-                  phase === 'unlocked' 
+                  (phase === 'unlocked' || phase === 'entering')
                     ? { y: -80, scale: 0, opacity: 0 } 
                     : (phase === 'locked' && isHovered) 
                     ? { scale: 1.15, opacity: 1, y: 0 } 
@@ -209,7 +256,7 @@ export const Chest = () => {
                   key={c.id}
                   className={styles.confetti}
                   style={{ left: '50%', top: '50%' }}
-                  animate={phase === 'unlocked' ? {
+                  animate={(phase === 'unlocked' || phase === 'entering') ? {
                     x: (Math.random() - 0.5) * 350,
                     y: -250 - Math.random() * 150,
                     rotate: Math.random() * 720,
@@ -233,22 +280,25 @@ export const Chest = () => {
               animate={
                 phase === 'error'
                   ? { boxShadow: [`0 0 20px ${COLORS.error}`, `0 0 40px ${COLORS.error}`, `0 0 20px ${COLORS.error}`] }
-                  : phase === 'unlocked'
-                  ? { boxShadow: `0 0 100px rgba(168, 85, 247, 0.5)` }
+                  : (phase === 'unlocked' || phase === 'entering')
+                  ? { 
+                      boxShadow: `0 0 150px rgba(255, 255, 255, 0.8)`,
+                      backgroundColor: 'rgba(255, 255, 255, 0.4)' 
+                    }
                   : { boxShadow: isHovered ? `0 0 70px rgba(168, 85, 247, 0.4)` : `0 0 40px rgba(168, 85, 247, 0.15)` }
               }
               transition={{ duration: 1.5, repeat: Infinity }}
             />
 
             {/* Overlay de éxito */}
-            {phase === 'unlocked' && <SuccessOverlay />}
+            {(phase === 'unlocked' || phase === 'entering') && <SuccessOverlay />}
           </motion.div>
         </div>
 
         {/* Sección de Contraseña */}
         <motion.div
           className={styles.inputSection}
-          animate={phase === 'unlocked' ? { opacity: 0, scale: 0.9, y: 20 } : { opacity: 1, scale: 1, y: 0 }}
+          animate={(phase === 'unlocked' || phase === 'entering') ? { opacity: 0, scale: 0.8, y: 50 } : { opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
           <div className={styles.decorativeFrame} />
@@ -268,7 +318,7 @@ export const Chest = () => {
           animate={phase === 'unlocked' ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ duration: 0.8, delay: 0.8 }}
         >
-          <p>¡El regalo es tuyo! 🎉💜</p>
+          <p>¡Tu sorpresa está lista! 🎉💜</p>
         </motion.div>
 
         {/* Efecto de partículas finales */}

@@ -6,14 +6,14 @@ import { lockAnimations } from '../../animations/lockAnimations';
 import styles from './Lock.module.css';
 
 export const SuccessOverlay = () => {
-  const { phase } = useLockValidation();
+  const { phase, setPhase } = useLockValidation();
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (phase === 'unlocked') {
+    if (phase === 'entering') {
       const timer = setTimeout(() => {
-        navigate('/home');
-      }, 2000);
+        navigate('/loading');
+      }, 4000); // Dar tiempo al zoom lento (3.5s) y al flash
       return () => clearTimeout(timer);
     }
   }, [phase, navigate]);
@@ -34,7 +34,7 @@ export const SuccessOverlay = () => {
         🔓
       </motion.div>
       <div className={styles.successText}>
-        ¡Bienvenido/a! 💛<br />
+        ¡Bienvenida! 💛<br />
         Te amo ❤️
       </div>
     </motion.div>
