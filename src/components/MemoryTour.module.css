@@ -426,3 +426,94 @@
   cursor: pointer;
   box-shadow: 0 10px 20px rgba(244, 114, 182, 0.3);
 }
+
+/* Valentine Finale Styles */
+.valentineCard {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(25px);
+  padding: 30px;
+  border-radius: 30px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  width: 90%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+
+.valentineSticker {
+  width: 150px;
+  height: auto;
+  margin-bottom: 10px;
+}
+
+.valentineTitle {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 2rem;
+  background: linear-gradient(135deg, #f472b6, #fb7185);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+}
+
+.valentineText {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 10px;
+}
+
+.finalButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.finalButtons button, .finalButtons a {
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-decoration: none;
+  text-align: center;
+  width: 100%;
+  display: block;
+}
+
+.finalButtons button:active, .finalButtons a:active {
+  transform: scale(0.98);
+}
+
+.btnHome {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btnRestartMain {
+  background: rgba(244, 114, 182, 0.15);
+  color: #fbcfe8;
+  border: 1px solid rgba(244, 114, 182, 0.3);
+}
+
+.btnRestartSecret {
+  background: rgba(74, 222, 128, 0.15);
+  color: #86efac;
+  border: 1px solid rgba(74, 222, 128, 0.3);
+}
+
+.btnWhatsapp {
+  background: #25D366;
+  color: white;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+  font-weight: 700 !important;
+}

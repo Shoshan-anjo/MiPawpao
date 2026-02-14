@@ -126,6 +126,11 @@ const babyMemories = [
     title: 'Perdóname...',
     emoji: '❤️',
     text: 'Perdóname si a veces parezco malo o si esto fue muy difícil... Solo quería que supieras cuánto te amo y cuánto significas todo esto para mí.'
+  },
+  {
+    type: 'valentine-finale',
+    text: 'Feliz día de San Valentín mi amor... Perdón por todo lo malo y gracias por estar conmigo en mis peores y mejores momentos. Te amo infinito. ❤️🌹',
+    sticker: 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdGt0dzJnenpzaTNrYWYyaHRjYm93aWF4MnkwZW42NGlhd2s3OXpjeSZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/H6Yv2GsSjBSnArRtfa/giphy.gif'
   }
 ];
 
@@ -414,6 +419,40 @@ export const MemoryTour = () => {
                 <span style={{ fontSize: '1.5rem', opacity: 0.9 }}>{currentMemories[currentIndex].emoji}</span>
                 <p className={styles.babyWelcomeText}>{currentMemories[currentIndex].text}</p>
                 <p style={{ marginTop: '20px', opacity: 0.6, fontSize: '0.9rem' }}>Pulsa para ver sus recuerdos...</p>
+              </div>
+            ) : currentMemories[currentIndex].type === 'valentine-finale' ? (
+              <div className={styles.valentineCard}>
+                <img 
+                  src={currentMemories[currentIndex].sticker} 
+                  alt="Valentine Bear" 
+                  className={styles.valentineSticker} 
+                />
+                <h2 className={styles.valentineTitle}>¡Feliz San Valentín!</h2>
+                <p className={styles.valentineText}>{currentMemories[currentIndex].text}</p>
+                
+                <div className={styles.finalButtons}>
+                  <button onClick={() => navigate('/home')} className={styles.btnHome}>
+                    🏠 Volver al Inicio
+                  </button>
+                  <button onClick={() => {
+                    setIsSecretUnlocked(false);
+                    setCurrentIndex(0);
+                    setShowPasswordGate(false);
+                  }} className={styles.btnRestartMain}>
+                    📖 Volver a ver Historias
+                  </button>
+                  <button onClick={() => setCurrentIndex(0)} className={styles.btnRestartSecret}>
+                    🦖 Volver a Sección Secreta
+                  </button>
+                  <a 
+                    href="https://wa.me/59165944960?text=¡Me%20encantó%20mi%20regalo!%20Te%20amo%20mucho%20❤️🦖" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className={styles.btnWhatsapp}
+                  >
+                    💬 Mandarme un Mensaje
+                  </a>
+                </div>
               </div>
             ) : (
               <div className={styles.mediaContainer}>
